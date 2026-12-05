@@ -26,6 +26,8 @@ hosts:
   - name: APP001
     role: vm
     vmid: 101
+    status: stopped
+    onboot: false
     address: 192.168.1.200
     resources:
       vcpu: 4
@@ -39,6 +41,8 @@ hosts:
   - name: WEB001
     role: vm
     vmid: 201
+    status: stopped
+    onboot: false
     address: 192.168.1.210
     resources:
       vcpu: 2
@@ -51,6 +55,8 @@ hosts:
   - name: SQL001
     role: vm
     vmid: 202
+    status: stopped
+    onboot: false
     address: 192.168.1.202
     resources:
       vcpu: 6
@@ -59,12 +65,13 @@ hosts:
       ssh: true
       postgresql: true
     notes:
-      - PostgreSQL access available for Home-School-Management
-      - PostgreSQL service verified active
+      - Hosts PostgreSQL for Home-School-Management when running
 
   - name: DNS001
     role: vm
     vmid: 203
+    status: running
+    onboot: true
     address: 192.168.1.203
     resources:
       vcpu: 1

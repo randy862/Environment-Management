@@ -18,16 +18,16 @@ This project is intended to become the single place where we define:
 | Component | Role | Address | Notes |
 | --- | --- | --- | --- |
 | COMMAND001 | Proxmox host | `192.168.1.110` | Physical server |
-| APP001 | VM `101` | `192.168.1.200` | SSH access available |
-| WEB001 | VM `201` | `192.168.1.210` | SSH access available |
-| SQL001 | VM `202` | `192.168.1.202` | SSH access available |
-| DNS001 | VM `203` | `192.168.1.203` | SSH access available, `bind9` |
+| APP001 | VM `101` | `192.168.1.200` | Stopped, automatic startup disabled |
+| WEB001 | VM `201` | `192.168.1.210` | Stopped, automatic startup disabled |
+| SQL001 | VM `202` | `192.168.1.202` | Stopped, automatic startup disabled |
+| DNS001 | VM `203` | `192.168.1.203` | Running `bind9`, automatic startup enabled |
 | Buffalo NAS | NAS | `192.168.1.50` | Model `LS210D`, SSH appears enabled |
 | Ubiquiti Cloud Gateway Ultra | Network gateway | `192.168.1.1` | Desired API management target |
 
-### Current Proxmox Allocations
+### Configured Proxmox VM Resources
 
-After the May 16, 2026 post-migration resize on the replacement `COMMAND001` host:
+APP001, WEB001, and SQL001 retain their disks and configured resources for manual restart. While stopped, they leave CPU and RAM available for Home Assistant.
 
 | VM | VMID | CPU | RAM |
 | --- | ---: | ---: | ---: |
@@ -38,11 +38,11 @@ After the May 16, 2026 post-migration resize on the replacement `COMMAND001` hos
 
 ### Access and Service Notes
 
-- Public-key SSH access is established from this PC to `COMMAND001` and all four VMs.
+- Public-key SSH is configured for `COMMAND001` and the four VMs. Each VM must be running to accept SSH connections.
 - `DNS001` runs `bind9`.
 - The DNS zone `school.local` contains A records for the Proxmox server and VMs.
-- A `proxmoxctl` helper exists on either `COMMAND001` or `APP001`.
-- PostgreSQL access exists for the Home-School-Management project.
+- Use direct Proxmox access on `COMMAND001` while the `proxmoxctl` helper on APP001 is offline.
+- PostgreSQL on SQL001 is offline while the VM is stopped.
 - Future work should establish Codex-managed access to:
   - Ubiquiti Cloud Gateway Ultra via its API
   - Buffalo NAS `LS210D` via SSH or another safe supported interface
@@ -101,6 +101,8 @@ The May 9, 2026 Proxmox host crash investigation is captured in `src/inventory/i
 - All active VMs were verified running after reboot.
 
 ## Operations Journal
+
+On December 5, 2026, APP001, WEB001, and SQL001 were gracefully shut down and automatic startup was disabled. DNS001 stayed online and answered an authoritative query for `school.local` from Proxmox. The host reported 13.0 GiB of available RAM after shutdown.
 
 The May 16, 2026 post-migration Proxmox resource resize is captured in `src/inventory/proxmox-resource-resize-2026-05-16.md`.
 
